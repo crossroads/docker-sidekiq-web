@@ -1,5 +1,6 @@
 require 'sidekiq'
 require 'sidekiq/web'
+require 'rack/session'
 
 Sidekiq.configure_client do |config|
   config.redis = { url: ENV['REDIS_URL'] }

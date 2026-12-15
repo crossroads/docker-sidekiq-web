@@ -19,11 +19,20 @@ Original Docker Hub Repo: https://hub.docker.com/r/aschzero/sidekiq-web/
 
 ```
 docker build -t sidekiq-web .
-docker run -p 3030:3000 -e REDIS_URL=redis://172.17.0.4:6379/2 sidekiq-web
+docker run -p 3030:3000 -e REDIS_URL=redis://127.0.0.1:6379/2 sidekiq-web
 docker push <container registry> sidekiq-web:master
 ```
 
 ## Deployment
+
+### Direct from GitHub
+
+```
+docker build -t sidekiq-web https://github.com/crossroads/docker-sidekiq-web.git#live
+docker run -d --name=sidekiq-web --user 1001 --restart unless-stopped --network host -e RACK_ENV=production -e REDIS_URL='redis://127.0.0.1:6379/0' sidekiq-web rackup config.ru -o 127.0.0.1 -p 3002
+```
+
+### Via Container Registry
 
 Push `sidekiq-web:master` or `sidekiq-web:live` to our Azure Container Registry in order to automatically deploy the app.
 
